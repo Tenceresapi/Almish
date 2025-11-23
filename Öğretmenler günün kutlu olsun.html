@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öğretmenler Günün Kutlu Olsun</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        :root {
+            --bg-color: #050505;
+            --frame-color: #4b0082;
+            --accent-color: #8a0303;
+            --text-color: #dcdcdc;
+            --bubble-bg: #e0e0e0;
+            --bubble-text: #000;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px 0;
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            font-family: 'Press Start 2P', cursive;
+            color: var(--text-color);
+            background-image: linear-gradient(rgba(10, 0, 20, 0.95), rgba(10, 0, 20, 0.95));
+        }
+
+        .main-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 95%;
+            max-width: 1400px;
+            border: 8px solid var(--frame-color);
+            padding: 40px 20px;
+            background-color: rgba(0, 0, 0, 0.85);
+            box-shadow: 0 0 30px #000;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            line-height: 2;
+            color: var(--text-color);
+            text-shadow: 6px 6px 0px #000, -2px -2px 0px var(--accent-color);
+            flex: 1; 
+            margin: 0 20px;
+            animation: glitch 4s infinite;
+        }
+
+        .side-column {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            width: 300px;
+        }
+
+        .icon-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .side-column.right .icon-group {
+            flex-direction: row-reverse;
+        }
+
+        .pixel-icon {
+            width: 60px;
+            height: 60px;
+            background: #111;
+            border: 4px solid var(--text-color);
+            display: flex; /* Resmi ortalamak için */
+            justify-content: center;
+            align-items: center;
+            box-shadow: 4px 4px 0 #000;
+            transition: transform 0.2s;
+            flex-shrink: 0;
+            overflow: hidden; /* Resim taşarsa gizle */
+        }
+
+        /* Resimlerin tam oturması için bu kod çok önemli */
+        .pixel-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Resmi kutuya sığdır */
+            image-rendering: pixelated; /* Piksel görünümünü koru */
+            display: block;
+        }
+
+        .icon-group:hover .pixel-icon {
+            transform: scale(1.1);
+            border-color: var(--accent-color);
+        }
+
+        .bubble {
+            background: var(--bubble-bg);
+            color: var(--bubble-text);
+            padding: 10px;
+            font-size: 0.6rem;
+            line-height: 1.4;
+            position: relative;
+            border: 4px solid var(--frame-color);
+            width: 100%;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+        }
+
+        .bubble::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 10px;
+            height: 10px;
+            background: var(--frame-color);
+            transform: translateY(-50%);
+        }
+
+        .side-column.left .bubble::after { left: -14px; box-shadow: 2px 2px 0 #000; }
+        .side-column.right .bubble::after { right: -14px; box-shadow: -2px 2px 0 #000; }
+
+        @keyframes glitch {
+            0% { text-shadow: 6px 6px 0px #000, -2px -2px 0px var(--accent-color); }
+            50% { text-shadow: 4px 4px 0px #2a0e3b, -4px -4px 0px var(--accent-color); opacity: 0.9; }
+            100% { text-shadow: 6px 6px 0px #000, -2px -2px 0px var(--accent-color); }
+        }
+
+        @media (max-width: 1000px) {
+            .main-container { flex-direction: column; }
+            h1 { order: 1; margin-bottom: 40px; font-size: 1.5rem; }
+            .side-column { order: 2; width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+            .icon-group { width: 45%; justify-content: center; }
+            .bubble { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+
+    <div class="side-column left">
+        <div class="icon-group">
+            <div class="pixel-icon">
+                <img src="https://i.ibb.co/JwchGKqs/guci.png" alt="icon">
+            </div>
+            <div class="bubble">Öğretmenden öte iyi bir örnek olduğun için teşekkür ederim.</div>
+        </div>
+        
+        <div class="icon-group">
+            <div class="pixel-icon">
+                <img src="https://i.ibb.co/MxRDtg0P/fart.png" alt="icon">
+            </div>
+            <div class="bubble">Fionadan önce seni görmeliydim. Öğretmenler prensesim...</div>
+        </div>
+
+        <div class="icon-group">
+            <div class="pixel-icon">
+                <img src="https://i.ibb.co/20vqxpQf/marceline.png" alt="icon">
+            </div>
+            <div class="bubble">Ehe.. Şey.. Öğretmenler günün kutlu olsun...</div>
+        </div>
+        
+        <div class="icon-group">
+            <div class="pixel-icon"><img src="https://i.ibb.co/VYrVnrvB/ates.png"></div>
+            <div class="bubble">Bükemediğim tek ateşli şeysin... Öğretmenler günün kutlu olsun.</div>
+        </div>
+        <div class="icon-group">
+            <div class="pixel-icon"><img src="https://i.ibb.co/0T91PrK/g-rsel-2025-11-23-192304899.png"></div>
+            <div class="bubble">Bu sefer karımı değil, öğretmenimi arıyorum...</div>
+        </div>
+        <div class="icon-group">
+            <div class="pixel-icon"><img src="https://i.ibb.co/84sKWZCJ/Whats-App-G-rsel-2025-11-23-saat-18-26-11-259c3a66.jpg"></div>
+            <div class="bubble">Öğretemediğin tek şey makyaj süngerlerini almamamdı. Öğretmenler günün kutlu olsun annecim.</div>
+        </div>
+        <div class="icon-group">
+            <div class="pixel-icon"><img src="https://i.ibb.co/GQQM0CJR/g-rsel-2025-11-23-193034812.png"></div>
+            <div class="bubble">Öğretmenler günün kutlu olsun annemin kızı. Şimdi bana yemek ver!</div>
+        </div>
+        <div class="icon-group">
+            <div class="pixel-icon"><img src="https://i.ibb.co/bMjj31K6/ddu989z-05705867-aa7f-417b-833c-c9c5dcab745f.png"></div>
+            <div class="bubble">(Deep ses tonuyla) Galaksilerdeki tüm Almilalara! öğretmenler günün kutlu olsun! .</div>
+        </div>
+    </div>
+
+    <h1>ÖĞRETMENLER<br>GÜNÜN<br>KUTLU OLSUN</h1>
+
+    <div class="side-column right">
+        <div class="icon-group">
+            <div class="bubble">Öğrencin olmak için sabırsızlanıyorum. Öğretmenler günün kutlu olsun.</div>
+            <div class="pixel-icon"><img src="https://i.ibb.co/7tkM1wRF/g-rsel-2025-11-23-193722424-removebg-preview.png"></div>
+        </div>
+        <div class="icon-group">
+            <div class="bubble">(3 saat fiction yapleme) Öğretmenler günün kutlu olsun da Livly'e girip şu meyveyi atsana bana.</div>
+            <div class="pixel-icon"><img src="https://i.ibb.co/zTmFKjDf/g-rsel-2025-11-23-193927864.png"></div>
+        </div>
+        <div class="icon-group">
+            <div class="bubble">Canım bebim, Öğretmenler günün kutlu olsun! İyi ki varsım karım!</div>
+            <div class="pixel-icon"><img src="https://i.ibb.co/HDmKn27P/Whats-App-G-rsel-2025-11-23-saat-19-43-37-7e78031c.jpg"></div>
+        </div>
+        <div class="icon-group">
+            <div class="bubble">Öğretmenler günün kutlu olsun Bekir, sen de benimkini kutla bakayım bekliyorum.</div>
+            <div class="pixel-icon"><img src="https://i.ibb.co/KP5dXxB/g-rsel-2025-11-23-195112719.png"></div>
+        </div>
+        <div class="icon-group">
+            <div class="bubble">Belki başka bir evrende... Öğretmenler günün kutlu olsun</div>
+            <div class="pixel-icon"><img src="https://i.ibb.co/spHqZFpJ/g-rsel-2025-11-23-195343927.png"></div>
+        </div>
+        <div class="icon-group">
+            <div class="bubble">Öğretmenliğindeki başarılar,sihirle bile yapılamazdı. Yakında seninle konuşabilirim.</div>
+            <div class="pixel-icon"><img src="https://i.ibb.co/992pzCCt/g-rsel-2025-11-23-195710863-removebg-preview.png"></div>
+        </div>
+        <div class="icon-group">
+            <div class="bubble">(Öğretmenler gününü kutlayacak şekilde çıkan metal sesleri)</div>
+            <div class="pixel-icon"><img src="https://i.ibb.co/HfFD2WcJ/g-rsel-2025-11-23-200424146.png"></div>
+        </div>
+        <div class="icon-group">
+            <div class="bubble">İsmayil tiçır yerine keşke sen olsaydın Almila abla. Öretmenler günün kutlu olsun</div>
+            <div class="pixel-icon"><img src="https://i.ibb.co/HDtTDLnM/Whats-App-G-rsel-2025-11-23-saat-20-07-22-c2d0f719.jpg"></div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
